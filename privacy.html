@@ -5,31 +5,69 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy - Semantic Cache AI</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; padding: 40px; max-width: 800px; margin: 0 auto; color: #333; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; padding: 40px 24px; max-width: 800px; margin: 0 auto; color: #333; }
     h1 { color: #6366f1; }
     h2 { margin-top: 30px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15px; }
+    th, td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #f9fafb; }
+    a { color: #4f46e5; }
   </style>
 </head>
 <body>
   <h1>Privacy Policy</h1>
-  <p><strong>Last Updated: May 2026</strong></p>
+  <p><strong>Last updated: 30 November 2026</strong> (applies to version 0.1.0 and later)</p>
 
-  <p>Semantic Cache AI ("we", "our", or "the extension") is built with a local-first architecture. We take your privacy extremely seriously.</p>
+  <p>Semantic Cache AI ("we", "our", or "the extension") keeps your AI chat answers on your own device. This page says exactly what the extension stores, every network request it makes, and how you stay in control.</p>
 
-  <h2>1. Data Collection & Storage</h2>
-  <p>All data processed by Semantic Cache AI, including your chat prompts, AI responses, API keys, and Master Passwords, is stored <strong>100% locally on your device</strong> using browser storage and the Origin Private File System (OPFS).</p>
-  <p>We do not operate a central database. We do not transmit your chat history or API keys to any external servers belonging to us.</p>
+  <h2>1. What is stored, and where</h2>
+  <p>On chatgpt.com, claude.ai and gemini.google.com, the extension saves the prompts you send, the answers you receive, and the address of the chat they came from. They are stored <strong>on your device only</strong>, in your browser's private storage. Your settings, your license key and your encrypted API keys (if you add any) are kept in the browser's extension storage.</p>
+  <p>We do not operate a server that receives this data, and we cannot see your prompts, answers or settings. You can search, export (JSON or Markdown) or delete everything from the extension at any time. Uninstalling the extension removes it.</p>
 
-  <h2>2. API Keys & Authentication</h2>
-  <p>If you use the Pro tier, your third-party API keys (e.g., OpenAI, Google) are encrypted locally using AES-GCM cryptography. The Master Password used to encrypt these keys never leaves your machine.</p>
+  <h2>2. What is removed before saving</h2>
+  <p>Before anything is saved, the extension removes API keys, access tokens, private keys, passwords and payment card numbers it recognises, and by default ID numbers (Aadhaar, PAN, US Social Security numbers). Removing emails and phone numbers can be turned on in Settings. This works by recognising common patterns, so it cannot catch everything (for example a password written out in words). Please avoid pasting secrets into AI chats.</p>
 
-  <h2>3. Third-Party Services</h2>
-  <p>If you enable Neural Semantic Caching, the extension makes direct API calls from your local browser to the AI providers (OpenAI or Google) using the API keys you provide. These requests are governed by the respective privacy policies of those providers.</p>
+  <h2>3. Your controls</h2>
+  <ul>
+    <li><strong>Pause saving</strong> for an hour or until you resume.</li>
+    <li><strong>Turn saving off</strong> for ChatGPT, Claude or Gemini separately.</li>
+    <li><strong>Forget this chat</strong>: deletes the answers saved from the current chat and saves nothing more from it while you stay in it.</li>
+    <li><strong>Delete answers not used for a number of days</strong>, automatically (off by default).</li>
+    <li><strong>Remove private data from saved answers</strong> after the fact, and <strong>delete everything</strong>.</li>
+  </ul>
 
-  <h2>4. Selling of Data</h2>
-  <p>We certify that we do not sell, rent, or transfer your data to third parties. We do not use your data for advertising, lending, or any purposes unrelated to the core functionality of the extension.</p>
+  <h2>4. Matching happens on your device</h2>
+  <p>To recognise that a new question means the same as an earlier one, the extension runs a small language model (all-MiniLM-L6-v2) inside your browser. Your prompts are not sent anywhere for this.</p>
+  <p>The model file (about 23 MB) is downloaded once from the Hugging Face model hub (huggingface.co) and then kept in your browser. That download is an ordinary file request and contains none of your prompts, answers or personal data. As with any web request, Hugging Face can see your IP address.</p>
 
-  <h2>5. Contact</h2>
-  <p>If you have any questions regarding this privacy policy, please contact the developer via the Chrome Web Store support tab.</p>
+  <h2>5. Optional: ✨ Improve prompt with your own API key (Pro)</h2>
+  <p>✨ Improve prompt only runs when you ask for it (a button, the ✨ chip, or Alt+I); it never runs on its own. When you use it, the following is sent directly from your browser to the AI provider you chose (Google Gemini, OpenAI or Anthropic), using the API key you supplied:</p>
+  <ul>
+    <li>the prompt you are improving;</li>
+    <li>if "Use my context" is on: the short "Your context" lines you wrote or approved in Settings;</li>
+    <li>if "Use related past questions" is on: up to two of your earlier questions on the same subject, with the first few hundred characters of their answers.</li>
+  </ul>
+  <p>The same removal of secrets as in section 2 is applied before sending. "Suggest from my history" (which drafts "Your context") sends your recent saved <em>questions</em>, not answers, in the same way and only when you click it. These requests are governed by the privacy policy of the provider you chose. No other feature uses your API keys.</p>
+  <p>API keys are encrypted on your device with AES-GCM, using a key derived from your master password. The master password is never stored. Once unlocked, the key stays available for 30 minutes, or until Chrome closes if you choose that in Settings.</p>
+
+  <h2>6. Payments</h2>
+  <p>Pro licenses are sold through Razorpay, which processes your payment details under its own privacy policy. We receive your email address and the payment details Razorpay shares with merchants, so that your license key can be emailed to you. The license is checked on your device without contacting any server. The 10-day trial is recorded in your browser's synced extension storage so it applies once per account.</p>
+
+  <h2>7. Links the extension opens</h2>
+  <p>The extension only opens these pages when you click them: the Chrome Web Store page (to rate the extension), the payment page, and Google AI Studio (to create an API key). If you uninstall the extension, Chrome may open a short, optional feedback form; it receives only the extension's version number, and anything you choose to write.</p>
+
+  <h2>8. No analytics, no selling of data</h2>
+  <p>The extension contains no analytics, tracking or advertising. We do not sell, rent, or transfer your data to third parties, and we do not use it for advertising, creditworthiness, lending, or any purpose unrelated to the extension's core function of saving and finding your AI answers.</p>
+
+  <h2>9. Summary of network requests</h2>
+  <table>
+    <tr><th>Destination</th><th>When</th><th>What is sent</th></tr>
+    <tr><td>huggingface.co</td><td>Once, to download the model</td><td>A standard file request; no user data</td></tr>
+    <tr><td>Google Gemini, OpenAI or Anthropic API</td><td>Only when you use ✨ Improve prompt or "Suggest from my history" (Pro)</td><td>As described in section 5, with your own API key</td></tr>
+    <tr><td>Razorpay</td><td>Only if you open the payment page</td><td>What you enter on Razorpay's page</td></tr>
+  </table>
+
+  <h2>10. Changes and contact</h2>
+  <p>If this policy changes, the date at the top changes too. For questions, contact the developer through the support tab of the extension's <a href="https://chromewebstore.google.com/detail/semantic-cache-ai/mppdhejkhfhejcbejcmdgpmigbhcdmif">Chrome Web Store page</a>.</p>
 </body>
 </html>

@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Semantic Cache AI - Instantly Recall Past AI Answers</title>
-  <meta name="description" content="A zero-cloud browser extension that semantically caches your AI conversations. Works on ChatGPT, Gemini & Claude. Save time, tokens, and money.">
+  <title>Semantic Cache AI: a private memory for ChatGPT, Claude and Gemini</title>
+  <meta name="description" content="Never ask an AI the same thing twice. Semantic Cache AI saves every answer from ChatGPT, Claude and Gemini on your device, warns you when you already asked, and lets any assistant build on what the others told you.">
+  <meta property="og:title" content="Semantic Cache AI: a private memory for your AI chats">
+  <meta property="og:description" content="Saves every answer from ChatGPT, Claude and Gemini on your device and brings it back when you need it. Free Chrome extension.">
+  <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,6 +15,7 @@
     :root {
       --bg: #030712;
       --surface: #111827;
+      --surface-2: #0b1220;
       --border: #1f2937;
       --primary: #a78bfa;
       --primary-hover: #8b5cf6;
@@ -29,226 +33,119 @@
       line-height: 1.6;
     }
 
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+    a { color: inherit; }
 
-    header {
-      padding: 24px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
-    .logo {
-      font-size: 20px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .hero {
-      padding: 80px 0;
-      text-align: center;
-    }
-
-    h1 {
-      font-size: 48px;
-      line-height: 1.1;
-      margin-bottom: 20px;
-      background: linear-gradient(135deg, #f9fafb, #9ca3af);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .subtitle {
-      font-size: 20px;
-      color: var(--text-muted);
-      max-width: 700px;
-      margin: 0 auto 40px;
-    }
-
-    .cta-group {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
+    header { padding: 24px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .logo { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .nav { display: flex; gap: 8px; }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 24px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 16px;
-      text-decoration: none;
-      transition: all 0.2s;
-      cursor: pointer;
-      border: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 16px;
+      text-decoration: none; transition: all 0.2s; cursor: pointer; border: none;
     }
+    .btn-primary { background: var(--primary); color: #111827; }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--surface); }
+    .btn-small { padding: 8px 16px; font-size: 14px; }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #111827;
+    /* Hero */
+    .hero { padding: 64px 0 72px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
+    h1 {
+      font-size: 52px; line-height: 1.08; margin-bottom: 20px; letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #f9fafb, #a5b4fc);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
     }
+    .subtitle { font-size: 19px; color: var(--text-muted); margin-bottom: 32px; max-width: 620px; }
+    .cta-group { display: flex; gap: 14px; flex-wrap: wrap; }
+    .small-print { margin-top: 14px; font-size: 13px; color: var(--text-muted); }
 
-    .btn-primary:hover {
-      background: var(--primary-hover);
-      transform: translateY(-2px);
+    /* Hero demo: what the extension shows on ChatGPT */
+    .demo {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); position: relative;
     }
-
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
+    .demo-prompt {
+      background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 12px 14px;
+      font-size: 14px; color: #e2e8f0; margin-bottom: 14px;
     }
+    .demo-prompt span { color: #64748b; display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+    .demo-panel { background: #17152f; border: 1px solid rgba(167, 139, 250, 0.4); border-radius: 12px; padding: 14px; }
+    .demo-title { font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+    .demo-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); color: #cbd5e1; }
+    .badge.good { background: rgba(52, 211, 153, 0.15); color: #6ee7b7; }
+    .demo-answer { font-size: 13px; color: #cbd5e1; background: rgba(0, 0, 0, 0.25); border-radius: 8px; padding: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .demo-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .demo-btn { font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); }
+    .demo-btn.primary { background: #8b5cf6; border-color: transparent; color: #fff; }
+    .demo-note { font-size: 11.5px; color: #94a3b8; margin-top: 8px; }
+    .demo-buddy { position: absolute; right: -18px; bottom: -22px; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.5)); }
 
-    .btn-outline:hover {
-      background: var(--surface);
-    }
+    section { padding: 72px 0; }
+    h2 { font-size: 34px; line-height: 1.2; margin-bottom: 12px; letter-spacing: -0.01em; text-align: center; }
+    .section-sub { color: var(--text-muted); text-align: center; max-width: 640px; margin: 0 auto 40px; font-size: 17px; }
 
-    .features {
-      padding: 80px 0;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
+    /* How it works */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .step { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .step-num { width: 32px; height: 32px; border-radius: 50%; background: rgba(167, 139, 250, 0.15); color: var(--primary); font-weight: 700; display: grid; place-items: center; margin-bottom: 14px; }
+    .step h3 { font-size: 17px; margin-bottom: 6px; }
+    .step p { color: var(--text-muted); font-size: 15px; }
 
-    @media (max-width: 768px) {
-      .features { grid-template-columns: 1fr; }
-      .pricing-grid { grid-template-columns: 1fr !important; }
-      h1 { font-size: 32px; }
-      .subtitle { font-size: 16px; }
-    }
+    /* Features */
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; transition: transform 0.2s, border-color 0.2s; }
+    .feature-card:hover { transform: translateY(-4px); border-color: rgba(167, 139, 250, 0.3); }
+    .feature-icon { font-size: 22px; margin-bottom: 14px; display: inline-block; padding: 10px; background: rgba(167, 139, 250, 0.1); border-radius: 12px; }
+    .feature-title { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+    .feature-desc { color: var(--text-muted); font-size: 15px; }
+    .tag-pro { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(167, 139, 250, 0.18); color: var(--primary); margin-left: 6px; vertical-align: 2px; }
 
-    .feature-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      transition: transform 0.2s, border-color 0.2s;
-    }
+    /* Privacy strip */
+    .privacy { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .privacy div { color: var(--text-muted); font-size: 14.5px; }
+    .privacy div b { display: block; margin-bottom: 4px; color: var(--text); font-size: 15px; }
 
-    .feature-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(167, 139, 250, 0.3);
-    }
+    /* Pricing */
+    .pricing { text-align: center; }
+    .billing-toggle { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px; margin: 0 auto 32px; }
+    .billing-toggle button { background: none; border: none; color: var(--text-muted); font: inherit; font-size: 14px; font-weight: 600; padding: 8px 18px; border-radius: 999px; cursor: pointer; }
+    .billing-toggle button.on { background: var(--primary); color: #111827; }
+    .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 820px; margin: 0 auto; text-align: left; }
+    .pricing-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; }
+    .pricing-card.pro { border-color: var(--primary); box-shadow: 0 0 40px rgba(167, 139, 250, 0.1); position: relative; }
+    .pro-badge { position: absolute; top: -12px; right: 24px; background: var(--primary); color: #111827; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+    .price { font-size: 40px; font-weight: 800; margin: 12px 0 2px; }
+    .price span { font-size: 16px; color: var(--text-muted); font-weight: 400; }
+    .price-note { font-size: 14px; color: var(--accent); font-weight: 600; min-height: 22px; margin-bottom: 18px; }
+    .feature-list { list-style: none; margin-bottom: 28px; flex-grow: 1; }
+    .feature-list li { margin-bottom: 10px; color: var(--text); font-size: 15px; }
+    .feature-list li.no { color: var(--text-muted); }
+    .card-foot { font-size: 12.5px; color: var(--text-muted); margin-top: 10px; text-align: center; }
 
-    .feature-icon {
-      font-size: 24px;
-      margin-bottom: 16px;
-      display: inline-block;
-      padding: 12px;
-      background: rgba(167, 139, 250, 0.1);
-      border-radius: 12px;
-      color: var(--primary);
-    }
+    /* FAQ */
+    .faq { max-width: 760px; margin: 0 auto; }
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; }
+    summary { cursor: pointer; font-weight: 600; font-size: 16px; }
+    details p { color: var(--text-muted); margin-top: 10px; font-size: 15px; }
 
-    .feature-title {
-      font-size: 18px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
+    .final-cta { text-align: center; padding: 72px 24px 88px; }
 
-    .feature-desc {
-      color: var(--text-muted);
-      font-size: 15px;
-    }
+    footer { border-top: 1px solid var(--border); padding: 32px 0; text-align: center; color: var(--text-muted); font-size: 14px; }
+    footer a { color: var(--text-muted); }
 
-    .pricing {
-      padding: 80px 0;
-      text-align: center;
-    }
-
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-      max-width: 800px;
-      margin: 40px auto 0;
-      text-align: left;
-    }
-
-    .pricing-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s;
-    }
-
-    .pricing-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .pricing-card.pro {
-      border-color: var(--primary);
-      box-shadow: 0 0 40px rgba(167, 139, 250, 0.1);
-      position: relative;
-    }
-
-    .pro-badge {
-      position: absolute;
-      top: -12px;
-      right: 24px;
-      background: var(--primary);
-      color: #111827;
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .price {
-      font-size: 36px;
-      font-weight: 700;
-      margin: 16px 0 8px;
-    }
-
-    .price span {
-      font-size: 16px;
-      color: var(--text-muted);
-      font-weight: 400;
-    }
-
-    .trial-note {
-      font-size: 13px;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 20px;
-    }
-
-    .feature-list {
-      list-style: none;
-      margin-bottom: 32px;
-      flex-grow: 1;
-    }
-
-    .feature-list li {
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-muted);
-    }
-
-    .feature-list li.included {
-      color: var(--text);
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 40px 0;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 14px;
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .demo-buddy { right: 4px; }
+      .features, .steps { grid-template-columns: 1fr; }
+      .privacy { grid-template-columns: 1fr 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 36px; }
+      .subtitle { font-size: 17px; }
     }
   </style>
 </head>
@@ -256,95 +153,278 @@
   <div class="container">
     <header>
       <div class="logo">⚡ Semantic Cache AI</div>
-      <div>
-        <a href="#pricing" class="btn btn-outline" style="padding: 8px 16px; font-size: 14px;">Pricing</a>
-      </div>
+      <nav class="nav">
+        <a href="#features" class="btn btn-outline btn-small">Features</a>
+        <a href="#pricing" class="btn btn-outline btn-small">Pricing</a>
+      </nav>
     </header>
 
     <div class="hero">
-      <h1>Never wait for the same<br>AI answer twice.</h1>
-      <p class="subtitle">A zero-cloud browser extension that semantically caches your AI conversations. Works perfectly on ChatGPT, Gemini & Claude. Save time, save tokens, save money.</p>
-      
-      <div class="cta-group">
-        <a href="https://chrome.google.com/webstore" target="_blank" class="btn btn-outline">Add to Chrome (Free)</a>
-        <a href="#pricing" class="btn btn-primary">⭐ Upgrade to Pro</a>
-      </div>
-    </div>
-
-    <div class="features">
-      <div class="feature-card">
-        <div class="feature-icon">🧠</div>
-        <div class="feature-title">True Semantic Matching</div>
-        <div class="feature-desc">It doesn't just match exact words. It understands meaning. Ask "how to reverse a string" and it matches "reversing strings in Python".</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🔒</div>
-        <div class="feature-title">Zero Cloud. 100% Local.</div>
-        <div class="feature-desc">Your prompts never leave your machine. Caching is powered by an in-browser SQLite database and AES-256 encrypted vaults.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">💰</div>
-        <div class="feature-title">Save API Tokens</div>
-        <div class="feature-desc">Stop burning API credits on duplicate questions. See exactly how much money and time you've saved in the extension dashboard.</div>
-      </div>
-    </div>
-
-    <div id="pricing" class="pricing">
-      <h2>Simple pricing. Huge savings.</h2>
-      <p class="subtitle" style="font-size: 16px; margin-bottom: 0;">Try it for free, upgrade when you need power.</p>
-
-      <div class="pricing-grid">
-        <div class="pricing-card">
-          <h3>Free</h3>
-          <div class="price">$0<span>/month</span></div>
-          <div class="trial-note" style="color: var(--text-muted);">Free forever</div>
-          <ul class="feature-list">
-            <li class="included">✅ Hash-based exact caching</li>
-            <li class="included">✅ Works on ChatGPT, Gemini & Claude</li>
-            <li class="included">✅ 50 max cache entries</li>
-            <li class="included">✅ Basic Money Saved dashboard</li>
-            <li>❌ Smart Query Advisor</li>
-            <li>❌ Edit/Delete cache entries</li>
-          </ul>
-          <a href="#" class="btn btn-outline" style="width: 100%;">Install Free</a>
+      <div>
+        <h1>Never ask an AI the same thing twice.</h1>
+        <p class="subtitle">A private memory for ChatGPT, Claude and Gemini. It saves every answer on your device, tells you when you've already asked, and lets any assistant build on what the others told you.</p>
+        <div class="cta-group">
+          <a href="#" data-store-link class="btn btn-primary">Add to Chrome, it's free</a>
+          <a href="#pricing" class="btn btn-outline">See Pro</a>
         </div>
+        <p class="small-print">No account. No API key needed. Your chats stay on your device.</p>
+      </div>
 
-        <div class="pricing-card pro">
-          <div class="pro-badge">RECOMMENDED</div>
-          <h3>Pro</h3>
-          <div class="price" id="pro-price">$2.99<span>/month</span></div>
-          <div class="trial-note">🎁 Includes 10-day free trial</div>
-          <ul class="feature-list">
-            <li class="included">⭐ <strong>Neural Semantic Caching</strong></li>
-            <li class="included">⭐ Bring your own API key (Gemini/OpenAI)</li>
-            <li class="included">⭐ Unlimited cache entries</li>
-            <li class="included">⭐ <strong>Smart Query Advisor</strong></li>
-            <li class="included">⭐ Cache Viewer with Edit/Delete</li>
-            <li class="included">⭐ Cross-LLM portability</li>
-          </ul>
-          <a href="https://rzp.io/rzp/OPMGeYe" id="pro-cta" class="btn btn-primary" style="width: 100%;">Get Pro License</a>
+      <div class="demo" aria-label="What the extension shows when you ask something you already asked">
+        <div class="demo-prompt"><span>You type in ChatGPT</span>how can I flip a string backwards in python</div>
+        <div class="demo-panel">
+          <div class="demo-title">You already have an answer to this</div>
+          <div class="demo-badges">
+            <span class="badge good">91% match</span><span class="badge">from Claude</span><span class="badge">3 weeks ago</span>
+          </div>
+          <div class="demo-answer">s[::-1]  # slicing with a negative step</div>
+          <div class="demo-actions"><span class="demo-btn primary">Copy answer</span><span class="demo-btn">Ask AI anyway</span></div>
+          <div class="demo-note">Your prompt has not been sent yet, so no message is used.</div>
         </div>
+        <svg class="demo-buddy" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true">
+          <defs><linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
+          <path d="M24 4.5C35 4.5 43.5 12.6 43.5 23S35 41.5 24 41.5c-2.8 0-5.4-.5-7.8-1.4L8.4 43.6l2.1-7.1C6.9 33.2 4.5 28.4 4.5 23 4.5 12.6 13 4.5 24 4.5Z" fill="url(#bg)"/>
+          <ellipse cx="16" cy="12.5" rx="6" ry="3.2" fill="#fff" opacity="0.28" transform="rotate(-20 16 12.5)"/>
+          <ellipse cx="12.8" cy="27.5" rx="2.6" ry="1.6" fill="#fda4af" opacity="0.55"/><ellipse cx="35.2" cy="27.5" rx="2.6" ry="1.6" fill="#fda4af" opacity="0.55"/>
+          <g stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M14.5 23.5 Q18 18.5 21.5 23.5"/><path d="M26.5 23.5 Q30 18.5 33.5 23.5"/></g>
+          <path d="M19.5 29 Q24 34 28.5 29" stroke="#fff" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+        </svg>
       </div>
     </div>
   </div>
 
+  <section>
+    <div class="container">
+      <h2>How it works</h2>
+      <p class="section-sub">Install it and keep chatting as usual. It works in the background on ChatGPT, Claude and Gemini.</p>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><h3>It remembers</h3><p>Every answer you get is saved on your device, with code blocks and tables intact and a link back to the chat.</p></div>
+        <div class="step"><div class="step-num">2</div><h3>It notices</h3><p>When you start typing something you've asked before, in any of the three assistants, it shows you the saved answer before you send.</p></div>
+        <div class="step"><div class="step-num">3</div><h3>It helps you build on it</h3><p>Add past answers to a new prompt as context, so Claude can continue from what ChatGPT told you, and the other way round.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <h2>One memory for every AI you use</h2>
+      <p class="section-sub">ChatGPT, Claude and Gemini each remember only their own chats. This remembers all of them, and only for you.</p>
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <div class="feature-title">"You already asked this"</div>
+          <div class="feature-desc">Type a question you've asked before, in any wording, and the saved answer appears. On Enter the prompt is held so you don't spend a message; one click sends it anyway.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📚</div>
+          <div class="feature-title">Add from memory</div>
+          <div class="feature-desc">Pick past answers (Alt+M) and they go above your question as context. Any assistant can build on what you learned in the others. Nothing is sent until you press Enter.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧭</div>
+          <div class="feature-title">Related answers while you type</div>
+          <div class="feature-desc">"3 related from your history" shows past answers on the same subject, from any chat or assistant, without getting in your way.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔎</div>
+          <div class="feature-title">Search everything by meaning</div>
+          <div class="feature-desc">Find any past answer from the library, Chrome's side panel next to the chat, or by typing <b>mem</b> and your words in the address bar.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🫧</div>
+          <div class="feature-title">A small helper on the page</div>
+          <div class="feature-desc">A friendly icon shows what's happening: saving, saved, a matching answer, paused. Click it for quick controls; drag it anywhere.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✨</div>
+          <div class="feature-title">Improve prompt <span class="tag-pro">PRO</span></div>
+          <div class="feature-desc">Fix typos, or make it clearer, shorter or more detailed, using your own context and past questions, so you get the answer you need on the first try. Uses your own API key; a free Gemini key works.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Private by design</h2>
+      <p class="section-sub">Your chats are yours. The extension has no server and no account.</p>
+      <div class="privacy">
+        <div><b>🔒 Stays on your device</b>Answers are stored and searched in your browser. Nothing is sent to us.</div>
+        <div><b>🧠 No API key needed</b>A small AI model runs inside your browser to understand meaning.</div>
+        <div><b>🧹 Secrets removed</b>API keys, passwords, card and ID numbers are removed before anything is saved.</div>
+        <div><b>⏸️ You're in control</b>Pause saving, turn it off per site, forget a chat, export or delete everything.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="pricing">
+    <div class="container">
+      <h2>Simple pricing</h2>
+      <p class="section-sub">Free covers most people. Pro adds unlimited memory, your old chats and ✨ Improve prompt. Try Pro free for 10 days inside the extension.</p>
+
+      <div class="billing-toggle" role="radiogroup" aria-label="Billing">
+        <button type="button" data-plan="monthly" role="radio">Monthly</button>
+        <button type="button" data-plan="yearly" role="radio" class="on">Yearly</button>
+        <button type="button" data-plan="lifetime" role="radio">Lifetime</button>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>Free</h3>
+          <div class="price">0<span> forever</span></div>
+          <div class="price-note" style="color: var(--text-muted);">No account needed</div>
+          <ul class="feature-list">
+            <li>✅ Saves your latest 500 answers</li>
+            <li>✅ "You already asked this", across all three assistants</li>
+            <li>✅ Related answers while typing</li>
+            <li>✅ Add from memory</li>
+            <li>✅ Library, side panel and address-bar search</li>
+            <li>✅ All privacy controls</li>
+            <li class="no">— Import your old chats</li>
+            <li class="no">— ✨ Improve prompt</li>
+          </ul>
+          <a href="#" data-store-link class="btn btn-outline" style="width: 100%;">Add to Chrome</a>
+        </div>
+
+        <div class="pricing-card pro">
+          <div class="pro-badge">10-DAY FREE TRIAL</div>
+          <h3>Pro</h3>
+          <div class="price" id="pro-price">…</div>
+          <div class="price-note" id="pro-note"></div>
+          <ul class="feature-list">
+            <li>⭐ Everything in Free</li>
+            <li>⭐ <strong>Unlimited saved answers</strong></li>
+            <li>⭐ <strong>Import your ChatGPT and Claude history</strong></li>
+            <li>⭐ <strong>✨ Improve prompt</strong> with your own context</li>
+          </ul>
+          <a href="#" id="pro-cta" class="btn btn-primary" style="width: 100%;">Get Pro</a>
+          <div class="card-foot" id="pro-foot">Your license key arrives by email. Paste it in the extension's Pro tab.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Does it send my chats anywhere?</summary>
+          <p>No. Everything is saved and searched on your device, and there is no server. The only time anything leaves your browser is if you use the Pro feature ✨ Improve prompt: then the prompt you are improving goes to the AI provider you chose, with your own API key. The small AI model is downloaded once from Hugging Face; that download contains none of your data.</p>
+        </details>
+        <details>
+          <summary>Does it work with the free versions of ChatGPT, Claude and Gemini?</summary>
+          <p>Yes. It works on chatgpt.com, claude.ai and gemini.google.com with any plan. On plans with message limits, it helps you spend fewer messages on questions you've already asked.</p>
+        </details>
+        <details>
+          <summary>What happens when I reach 500 saved answers on Free?</summary>
+          <p>Each new answer replaces the oldest one you haven't pinned. Pin answers you want to keep forever, or upgrade to Pro for unlimited memory.</p>
+        </details>
+        <details>
+          <summary>Do I need an API key?</summary>
+          <p>No. Everything except ✨ Improve prompt works without one. For Improve, a free Gemini key from Google AI Studio is enough.</p>
+        </details>
+        <details>
+          <summary>Which languages does it understand?</summary>
+          <p>It works best in English. It saves and searches any language, but matching questions written in other languages, like Hindi or Hinglish, is less accurate for now.</p>
+        </details>
+        <details>
+          <summary>How do I cancel?</summary>
+          <p>There is nothing to cancel: each purchase covers the period you paid for (a month, a year, or for life) and does not renew by itself. When it ends, you're back on Free and keep your latest 500 answers.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="final-cta">
+    <h2>Stop asking twice.</h2>
+    <p class="section-sub">Free, private, and ready in a minute.</p>
+    <a href="#" data-store-link class="btn btn-primary">Add to Chrome, it's free</a>
+  </div>
+
   <footer>
     <div class="container">
-      &copy; 2026 Semantic Cache AI. Built for power users.
+      &copy; 2026 Semantic Cache AI · <a href="privacy.html">Privacy policy</a> · <a href="#" data-store-link>Chrome Web Store</a>
     </div>
   </footer>
 
-  <!-- Dynamic Pricing Script -->
   <script>
-    (function() {
+    // ── Settings: edit these ─────────────────────────────────────────────────
+    // The Chrome Web Store listing.
+    var STORE_URL = "https://chromewebstore.google.com/detail/semantic-cache-ai/mppdhejkhfhejcbejcmdgpmigbhcdmif";
+
+    // Razorpay links, one per plan and currency. While a link is empty, its
+    // button sends people to install the extension and start the free trial.
+    var PAY = {
+      IN:   {
+        intro:    "https://rzp.io/rzp/jhEWfE3m",  // ₹49
+        monthly:  "https://rzp.io/rzp/OPMGeYe",   // ₹99
+        yearly:   "https://rzp.io/rzp/Hdu0WMap",  // ₹699
+        lifetime: "https://rzp.io/rzp/qyElOfo"    // ₹1,499
+      },
+      INTL: { intro: "", monthly: "", yearly: "", lifetime: "" }
+    };
+
+    var PRICES = {
+      IN:   { intro: "₹49",  monthly: "₹99",   yearly: "₹699", yearlyPerMonth: "₹58",   lifetime: "₹1,499" },
+      INTL: { intro: "$1.5", monthly: "$2.99", yearly: "$19",  yearlyPerMonth: "$1.58", lifetime: "$39" }
+    };
+    // ─────────────────────────────────────────────────────────────────────────
+
+    (function () {
+      var region = "INTL";
       try {
         var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-        var isIndia = (tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta');
-        if (isIndia) {
-          var priceEl = document.getElementById('pro-price');
-          if (priceEl) priceEl.innerHTML = '₹299<span>/month</span>';
+        if (tz === "Asia/Kolkata" || tz === "Asia/Calcutta") region = "IN";
+      } catch (e) { /* stay on international prices */ }
+
+      var links = document.querySelectorAll("[data-store-link]");
+      for (var i = 0; i < links.length; i++) { links[i].href = STORE_URL; links[i].target = "_blank"; links[i].rel = "noopener"; }
+
+      var p = PRICES[region], pay = PAY[region];
+      var priceEl = document.getElementById("pro-price");
+      var noteEl = document.getElementById("pro-note");
+      var cta = document.getElementById("pro-cta");
+      var foot = document.getElementById("pro-foot");
+      var buttons = document.querySelectorAll(".billing-toggle button");
+
+      function show(plan) {
+        for (var i = 0; i < buttons.length; i++) {
+          var on = buttons[i].getAttribute("data-plan") === plan;
+          buttons[i].className = on ? "on" : "";
+          buttons[i].setAttribute("aria-checked", on ? "true" : "false");
         }
-      } catch(e) { /* fallback to default USD */ }
+        var link = pay[plan];
+        if (plan === "monthly") {
+          priceEl.innerHTML = p.monthly + "<span>/month</span>";
+          noteEl.textContent = "First month " + p.intro;
+          link = pay.intro || pay.monthly;
+          cta.textContent = pay.intro ? "Start for " + p.intro : "Get Pro monthly";
+        } else if (plan === "yearly") {
+          priceEl.innerHTML = p.yearly + "<span>/year</span>";
+          noteEl.textContent = "That's " + p.yearlyPerMonth + " a month";
+          cta.textContent = "Get Pro yearly";
+        } else {
+          priceEl.innerHTML = p.lifetime + "<span> once</span>";
+          noteEl.textContent = "Launch offer: pay once, Pro forever";
+          cta.textContent = "Get Pro for life";
+        }
+        if (link) {
+          cta.href = link;
+          foot.textContent = "Your license key arrives by email. Paste it in the extension's Pro tab.";
+        } else {
+          cta.href = STORE_URL;
+          cta.textContent = "Install and start the 10-day free trial";
+          foot.textContent = "Start the trial from the extension's Pro tab; buy Pro from there when it ends.";
+        }
+        cta.target = "_blank";
+        cta.rel = "noopener";
+      }
+
+      for (var j = 0; j < buttons.length; j++) {
+        buttons[j].addEventListener("click", function () { show(this.getAttribute("data-plan")); });
+      }
+      show("yearly");
     })();
   </script>
 </body>
